@@ -1,0 +1,42 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Nexora"
+        xmlns:chrome="clr-namespace:Avalonia.Controls.Chrome;assembly=Avalonia.Controls"
+        x:Class="Nexora.MainWindow"
+        Title="NEXORA – FiveM Mods Manager" Icon="/Assets/app.ico"
+        Width="1100" Height="720" MinWidth="860" MinHeight="560"
+        WindowStartupLocation="CenterScreen" Background="{x:Static local:Theme.Bg}"
+        WindowDecorations="BorderOnly" ExtendClientAreaToDecorationsHint="True">
+  <Grid RowDefinitions="40,*" ColumnDefinitions="200,*">
+    <Grid Grid.ColumnSpan="2" ColumnDefinitions="*,Auto,Auto,Auto" Background="{x:Static local:Theme.Side}">
+      <Border Background="Transparent" chrome:WindowDecorationProperties.ElementRole="TitleBar">
+        <TextBlock Text="NEXORA – FiveM Mods Manager" Margin="16,0" VerticalAlignment="Center" FontWeight="SemiBold" />
+      </Border>
+      <Button Grid.Column="1" Classes="caption" Click="OnMinimize" ToolTip.Tip="Minimize"
+              chrome:WindowDecorationProperties.ElementRole="MinimizeButton">
+        <Path Data="M0,0 H10" Stroke="White" StrokeThickness="1" />
+      </Button>
+      <Button Grid.Column="2" Classes="caption" Click="OnMaximize" ToolTip.Tip="Maximize or restore"
+              chrome:WindowDecorationProperties.ElementRole="MaximizeButton">
+        <Path Data="M0,0 H10 V10 H0 Z" Stroke="White" StrokeThickness="1" />
+      </Button>
+      <Button Grid.Column="3" Classes="caption close" Click="OnClose" ToolTip.Tip="Close"
+              chrome:WindowDecorationProperties.ElementRole="CloseButton">
+        <Path Data="M0,0 L10,10 M10,0 L0,10" Stroke="White" StrokeThickness="1" />
+      </Button>
+    </Grid>
+
+    <DockPanel Grid.Row="1" Background="{x:Static local:Theme.Side}">
+      <StackPanel DockPanel.Dock="Top" Margin="0,16" Spacing="4">
+        <Image Source="/Assets/app.ico" Width="72" Height="72" />
+        <TextBlock Text="NEXORA" FontSize="22" FontWeight="Bold" FontStyle="Italic" HorizontalAlignment="Center" />
+      </StackPanel>
+      <TextBlock DockPanel.Dock="Bottom" Text="Manage. Play. Enjoy." Margin="16" Opacity="0.6" />
+      <ListBox x:Name="Nav" Margin="10,0" Background="Transparent" SelectionChanged="OnNavigate" />
+    </DockPanel>
+
+    <ScrollViewer Grid.Row="1" Grid.Column="1">
+      <ContentControl x:Name="Page" Margin="28" />
+    </ScrollViewer>
+  </Grid>
+</Window>
